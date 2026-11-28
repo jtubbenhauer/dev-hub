@@ -1,0 +1,27 @@
+components/settings/provider-settings.tsx
+  s_051976904bf245::t_f01cba030d3e49 45,191
+lib/random-id.ts
+  s_051976904bf245::t_e4009fb629d107 1-12
+lib/workbench/tab-descriptors.ts
+  s_051976904bf245::t_9fcd25599f5426 1,43
+stores/command-store.ts
+  s_051976904bf245::t_d0ab4e03457f69 3,40
+stores/review-draft-store.ts
+  s_051976904bf245::t_67bb0c4874d5ae 3,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "476685e07f3110c85c2d009d140df1dcf2d0a58c",
+  "prompts": {},
+  "sessions": {
+    "s_051976904bf245": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21f6e-ec6c-7207-9f9d-62d71333d2f8",
+        "model": "unknown"
+      },
+      "human_author": "Shaun Smekel <shaunsmekel@gmail.com>"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { ActiveProcess } from "@/lib/commands/types";
+import { createRandomId } from "@/lib/random-id";
 
 interface CommandSession {
   sessionId: string;
@@ -36,7 +37,7 @@ export const useCommandStore = create<CommandState>()((set, get) => ({
 
   runCommand: (command, workspaceId) => {
     const abortController = new AbortController();
-    const sessionId = crypto.randomUUID();
+    const sessionId = createRandomId();
 
     const session: CommandSession = {
       sessionId,

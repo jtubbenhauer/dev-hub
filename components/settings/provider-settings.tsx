@@ -42,6 +42,7 @@ import {
 } from "@/hooks/use-settings";
 import type { WorkspaceProvider, ProviderBehaviour } from "@/types";
 import { DEFAULT_PROVIDER_BEHAVIOUR } from "@/types";
+import { createRandomId } from "@/lib/random-id";
 
 type ProviderTypePreset = "always-on" | "auto-suspend" | "custom";
 
@@ -187,7 +188,7 @@ export function ProviderSettings() {
 
     const shellCmd = form.shellCommand.trim() || undefined;
     const newProvider: WorkspaceProvider = {
-      id: editingProviderId ?? crypto.randomUUID(),
+      id: editingProviderId ?? createRandomId(),
       name: trimmedName,
       binaryPath: trimmedBinary,
       commands: {

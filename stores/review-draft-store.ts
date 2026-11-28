@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { createRandomId } from "@/lib/random-id";
 
 export interface ReviewDraft {
   id: string;
@@ -33,7 +34,7 @@ export const useReviewDraftStore = create<ReviewDraftState>()(
           const current = state.drafts[prKey] ?? [];
           const nextDraft: ReviewDraft = {
             ...draft,
-            id: crypto.randomUUID(),
+            id: createRandomId(),
           };
           return {
             drafts: {

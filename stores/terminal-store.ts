@@ -8,6 +8,7 @@ import {
   EMPTY_ACTIVITY_BASELINE,
   type TerminalActivityBaseline,
 } from "@/lib/terminal/terminal-activity";
+import { createRandomId } from "@/lib/random-id";
 
 export interface TerminalTab {
   sessionId: string;
@@ -51,7 +52,7 @@ function nextTabTitle(tabs: TerminalTab[]): string {
 }
 
 function generateSessionId(): string {
-  return `term-${crypto.randomUUID().slice(0, 8)}`;
+  return `term-${createRandomId().slice(0, 8)}`;
 }
 
 export function getActiveTerminalKey(

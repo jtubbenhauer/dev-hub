@@ -1,3 +1,4 @@
+import { createRandomId } from "@/lib/random-id";
 import { DEFAULT_TERMINAL_SESSION_ID } from "@/lib/terminal/terminal-protocol";
 
 export type WorkbenchTabKind =
@@ -39,7 +40,7 @@ function assertNever(value: never): never {
 }
 
 function shortRandomHex(): string {
-  return crypto.randomUUID().slice(0, 8);
+  return createRandomId().slice(0, 8);
 }
 
 export function createPanelId(): string {

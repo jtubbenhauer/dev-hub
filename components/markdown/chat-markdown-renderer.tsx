@@ -180,6 +180,8 @@ function CopyButton({
   const [isCopied, setIsCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
+    // The Clipboard API is missing on plain-HTTP origins.
+    if (!navigator.clipboard) return;
     navigator.clipboard.writeText(content).then(() => {
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2000);

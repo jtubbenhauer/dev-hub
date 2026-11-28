@@ -1,0 +1,16 @@
+components/chat/message.tsx
+  h_c7f8735263030f 645-646
+components/markdown/chat-markdown-renderer.tsx
+  h_c7f8735263030f 183-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a202f81ab5584c9195062735232d6259665a6d23",
+  "prompts": {},
+  "humans": {
+    "h_c7f8735263030f": {
+      "author": "Shaun Smekel <shaunsmekel@gmail.com>"
+    }
+  }
+}

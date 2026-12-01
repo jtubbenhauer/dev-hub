@@ -1,0 +1,23 @@
+app/api/providers/create-workspace/route.ts
+  s_c9e869d63e1500::t_3d1eea628e5cfa 18,376-402
+lib/workspaces/opencode-reachability.ts
+  s_c9e869d63e1500::t_86794e382194d8 1-36
+tests/lib/workspaces/opencode-reachability.test.ts
+  s_c9e869d63e1500::t_da786fa5fa5cff 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ffcbb01094ca29284dc3a995f4844e2139cd5fc2",
+  "prompts": {},
+  "sessions": {
+    "s_c9e869d63e1500": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a22f17-71ba-7c31-aee1-5137e479dc97",
+        "model": "unknown"
+      },
+      "human_author": "Shaun Smekel <shaunsmekel@gmail.com>"
+    }
+  }
+}

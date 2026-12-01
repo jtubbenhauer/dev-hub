@@ -15,6 +15,7 @@ import {
   isValidAccessProfileId,
   shellQuote,
 } from "@/lib/workspaces/access-profiles";
+import { checkOpenCodeReachable } from "@/lib/workspaces/opencode-reachability";
 import { DEFAULT_PROVIDER_BEHAVIOUR } from "@/types";
 
 function isWorkspaceProvider(value: unknown): value is WorkspaceProvider {
@@ -369,6 +370,33 @@ async function handlePostSpawn({
   if (!isHealthy) {
     throw new Error(
       "Provider created workspace but agent is not reachable after 180s. It may need more time — try connecting manually.",
+    );
+  }
+
+  emit("status", { message: "Checking OpenCode is reachable..." });
+
+  const openCodeMaxAttempts = 10;
+  const openCodeRetryDelayMs = 3_000;
+  let openCodeReachability = await checkOpenCodeReachable(
+    createResult.endpoints.opencode,
+  );
+  for (
+    let attempt = 1;
+    !openCodeReachability.isReachable && attempt < openCodeMaxAttempts;
+    attempt++
+  ) {
+    emit("status", {
+      message: `OpenCode not ready yet, retrying... (${attempt}/${openCodeMaxAttempts})`,
+    });
+    await new Promise((r) => setTimeout(r, openCodeRetryDelayMs));
+    openCodeReachability = await checkOpenCodeReachable(
+      createResult.endpoints.opencode,
+    );
+  }
+
+  if (!openCodeReachability.isReachable) {
+    throw new Error(
+      `Provider created workspace but OpenCode is not usable: ${openCodeReachability.reason}. The workspace was not registered.`,
     );
   }
 

@@ -4,8 +4,13 @@ import { FilesSidebar } from "@/components/editor/files-sidebar";
 import type { ContextSidebarViewProps } from "@/components/workbench/context-sidebar/context-sidebar-views";
 import { useIsWorkbenchMobile } from "@/components/workbench/workbench-mode-context";
 import { useFilesSearchNavigation } from "@/hooks/use-files-search-navigation";
-import { useFileTabsSetting } from "@/hooks/use-settings";
+import {
+  useExplorerFileOpenSetting,
+  useFileTabsSetting,
+} from "@/hooks/use-settings";
+import { createWorkbenchHref } from "@/lib/workbench/workbench-href";
 import { openFileInWorkbench } from "@/lib/workbench/open-in-workbench";
+import { useChatFileDialogStore } from "@/stores/chat-file-dialog-store";
 import { useContextSidebarStore } from "@/stores/context-sidebar-store";
 import { useEditorStore } from "@/stores/editor-store";
 import type { FileTreeEntry } from "@/types";
@@ -14,6 +19,7 @@ export function ExplorerView({ workspaceId }: ContextSidebarViewProps) {
   const router = useRouter();
   const isMobile = useIsWorkbenchMobile();
   const { isFileTabsDisabled } = useFileTabsSetting();
+  const { explorerFileOpenMode } = useExplorerFileOpenSetting();
   const { handleOpenMatch } = useFilesSearchNavigation({
     workspaceId,
     isFileTabsDisabled,
@@ -66,6 +72,16 @@ export function ExplorerView({ workspaceId }: ContextSidebarViewProps) {
   const openFile = useCallback(
     (path: string) => {
       useEditorStore.getState().expandPathToFile(workspaceId, path);
+      if (explorerFileOpenMode === "dialog") {
+        void useChatFileDialogStore
+          .getState()
+          .openFile(workspaceId, path, () =>
+            router.push(
+              createWorkbenchHref({ open: "file", workspaceId, path }),
+            ),
+          );
+        return;
+      }
       void openFileInWorkbench({
         workspaceId,
         path,
@@ -73,7 +89,7 @@ export function ExplorerView({ workspaceId }: ContextSidebarViewProps) {
         navigate: (href) => router.push(href),
       });
     },
-    [workspaceId, isFileTabsDisabled, router],
+    [workspaceId, isFileTabsDisabled, explorerFileOpenMode, router],
   );
 
   const handleFileClick = useCallback(

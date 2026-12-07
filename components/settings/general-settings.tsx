@@ -36,6 +36,7 @@ import {
   useTerminalIdleTimeoutSetting,
   useSettingsMutation,
   useSoundSettings,
+  useExplorerFileOpenSetting,
   useFileTabsSetting,
   useLspEnabledSetting,
   useChatFileOpenSetting,
@@ -174,6 +175,8 @@ function EditorSettingsCard() {
     useChatFileOpenSetting();
   const { sidebarTabsOpenMode, isLoading: isLoadingSidebarTabsOpenMode } =
     useChatSidebarTabsOpenSetting();
+  const { explorerFileOpenMode, isLoading: isLoadingExplorerFileOpenMode } =
+    useExplorerFileOpenSetting();
   const mutation = useSettingsMutation();
   const [customNvimAppName, setCustomNvimAppName] = useState("");
 
@@ -185,7 +188,8 @@ function EditorSettingsCard() {
     isLoadingNvim ||
     isLoadingFileTabs ||
     isLoadingChatFileOpenMode ||
-    isLoadingSidebarTabsOpenMode;
+    isLoadingSidebarTabsOpenMode ||
+    isLoadingExplorerFileOpenMode;
 
   // Sync custom nvim app name from server (during render)
   const [prevNvimAppName, setPrevNvimAppName] = useState(nvimAppName);
@@ -294,6 +298,22 @@ function EditorSettingsCard() {
             nextMode === "dialog"
               ? "Chat files will open in a dialog"
               : "Chat files will open in a workbench tab",
+          ),
+      },
+    );
+  };
+
+  const handleExplorerFileOpenModeChange = (value: string) => {
+    const nextMode: ChatFileOpenMode =
+      value === "dialog" ? "dialog" : "sidebar";
+    mutation.mutate(
+      { key: SETTINGS_KEYS.EXPLORER_FILE_OPEN_MODE, value: nextMode },
+      {
+        onSuccess: () =>
+          toast.success(
+            nextMode === "dialog"
+              ? "Explorer files will open in a dialog"
+              : "Explorer files will open in a workbench tab",
           ),
       },
     );
@@ -609,6 +629,33 @@ function EditorSettingsCard() {
             disabled={mutation.isPending}
           >
             <SelectTrigger id="chat-sidebar-tabs-open-mode" className="w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {CHAT_FILE_OPEN_MODES.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {mode === "sidebar" ? "Workbench tab" : "Dialog"}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <Label htmlFor="explorer-file-open-mode">
+              Open explorer files in
+            </Label>
+            <p className="text-muted-foreground text-xs">
+              Choose where files clicked in the sidebar file explorer appear
+            </p>
+          </div>
+          <Select
+            value={explorerFileOpenMode}
+            onValueChange={handleExplorerFileOpenModeChange}
+            disabled={mutation.isPending}
+          >
+            <SelectTrigger id="explorer-file-open-mode" className="w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

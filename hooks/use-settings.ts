@@ -71,6 +71,7 @@ export const SETTINGS_KEYS = {
   DISABLE_FILE_TABS: "disable-file-tabs",
   CHAT_FILE_OPEN_MODE: "chat-file-open-mode",
   CHAT_SIDEBAR_TABS_OPEN_MODE: "chat-sidebar-tabs-open-mode",
+  EXPLORER_FILE_OPEN_MODE: "explorer-file-open-mode",
   CHAT_ENGINE: CHAT_ENGINE_SETTING_KEY,
   NOTIFICATIONS_SOUND_ENABLED: "notifications-sound-enabled",
   NOTIFICATIONS_PUSH_ENABLED: "notifications-push-enabled",
@@ -738,6 +739,19 @@ export function useChatSidebarTabsOpenSetting(): {
   return {
     sidebarTabsOpenMode: resolveChatFileOpenMode(
       data?.[SETTINGS_KEYS.CHAT_SIDEBAR_TABS_OPEN_MODE],
+    ),
+    isLoading,
+  };
+}
+
+export function useExplorerFileOpenSetting(): {
+  explorerFileOpenMode: ChatFileOpenMode;
+  isLoading: boolean;
+} {
+  const { data, isLoading } = useSettings();
+  return {
+    explorerFileOpenMode: resolveChatFileOpenMode(
+      data?.[SETTINGS_KEYS.EXPLORER_FILE_OPEN_MODE],
     ),
     isLoading,
   };

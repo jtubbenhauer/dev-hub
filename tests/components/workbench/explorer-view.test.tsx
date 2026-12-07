@@ -7,6 +7,7 @@ import { ExplorerView } from "@/components/workbench/context-sidebar/explorer-vi
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { OpenFileInWorkbenchInput } from "@/lib/workbench/open-in-workbench";
 import { WORKBENCH_PATH } from "@/lib/workbench/workbench-href";
+import { useChatFileDialogStore } from "@/stores/chat-file-dialog-store";
 import { useContentSearchStore } from "@/stores/content-search-store";
 import { useContextSidebarStore } from "@/stores/context-sidebar-store";
 import { useEditorStore } from "@/stores/editor-store";
@@ -39,12 +40,12 @@ const ROOT_ENTRIES: FileTreeEntry[] = [
   { name: "a.ts", path: "a.ts", type: "file" },
 ];
 
-function renderExplorerView() {
+function renderExplorerView(settings: Record<string, unknown> = {}) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   });
   // Seeded queries keep the tree, the quick-open list and settings off the network.
-  queryClient.setQueryData(["settings"], {});
+  queryClient.setQueryData(["settings"], settings);
   queryClient.setQueryData(["file-tree", WORKSPACE_ID, "root"], ROOT_ENTRIES);
   queryClient.setQueryData(
     ["workspace-files", WORKSPACE_ID],
@@ -106,6 +107,26 @@ describe("ExplorerView", () => {
       isFileTabsDisabled: false,
       navigate: expect.any(Function),
     });
+  });
+
+  it("opens a clicked tree file in the dialog when explorer files open in a dialog", async () => {
+    // Given
+    const openFile = vi
+      .spyOn(useChatFileDialogStore.getState(), "openFile")
+      .mockResolvedValue();
+    renderExplorerView({ "explorer-file-open-mode": "dialog" });
+
+    // When
+    await userEvent.click(screen.getByRole("button", { name: "a.ts" }));
+
+    // Then
+    expect(openFile).toHaveBeenCalledExactlyOnceWith(
+      WORKSPACE_ID,
+      "a.ts",
+      expect.any(Function),
+    );
+    expect(doubles.openFileInWorkbench).not.toHaveBeenCalled();
+    openFile.mockRestore();
   });
 
   it("navigates with the router when the opener needs the workbench route", async () => {
